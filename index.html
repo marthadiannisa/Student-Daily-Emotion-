@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiswaDiary | Jurnal Harian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+    <div id="login-page" class="app-screen">
+        <div class="card login-card">
+            <h1>SiswaDiary 📔</h1>
+            <p>Jurnal Harian Interaktif Siswa</p>
+            <form id="login-form">
+                <input type="text" id="student-name" placeholder="Nama Lengkap" required>
+                <input type="text" id="student-class" placeholder="Kelas (Contoh: XII 1)" required>
+                <button type="submit" class="btn primary-btn">Mulai Jurnal</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="main-app" class="app-container" style="display: none;">
+        
+        <aside class="sidebar">
+            <h2 class="app-logo">SiswaDiary</h2>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard-view"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#" class="nav-item" data-target="journal-form-view"><i class="fas fa-edit"></i> Buat Jurnal</a>
+                <a href="#" class="nav-item" data-target="journal-data-view"><i class="fas fa-list-alt"></i> Data Jurnal</a>
+                <a href="#" class="nav-item" data-target="guru-dashboard-view"><i class="fas fa-user-shield"></i> Dashboard Guru</a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn secondary-btn"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="main-header">
+                <div id="header-info"></div>
+                <div class="header-actions">
+                    <button id="dark-mode-toggle" class="btn icon-btn" title="Mode Gelap/Terang">
+                        <i class="fas fa-moon light-icon"></i>
+                        <i class="fas fa-sun dark-icon" style="display: none;"></i>
+                    </button>
+                </div>
+            </header>
+
+            <section id="dashboard-view" class="content-view active">
+                <h2>Selamat Datang, <span id="dashboard-student-name"></span>!</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card"><i class="fas fa-chalkboard"></i> Kelas: <span id="dashboard-student-class"></span></div>
+                    <div class="stat-card"><i class="fas fa-check-circle"></i> Progress Jurnal: <span id="journal-progress">0</span> hari</div>
+                    <div class="stat-card"><i class="fas fa-calendar-alt"></i> Hari Ini: <span id="current-date"></span></div>
+                </div>
+                
+                <div class="layout-2-col">
+                    <div class="card calendar-card">
+                        <h3>🗓️ Kalender Mini</h3>
+                        <div id="mini-calendar"></div>
+                    </div>
+                    <div class="card graph-card">
+                        <h3>📈 Grafik Mood Mingguan</h3>
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+            <section id="journal-form-view" class="content-view">
+                <h2>🖋️ Buat Jurnal Baru</h2>
+                <form id="journal-form" class="card form-card">
+                    <label for="journal-date">Hari/Tanggal:</label>
+                    <input type="date" id="journal-date" required>
+                    
+                    <label for="journal-activity">Kegiatan Utama Hari Ini:</label>
+                    <textarea id="journal-activity" rows="3" placeholder="Apa kegiatan penting yang kamu lakukan hari ini?" required></textarea>
+                    
+                    <label for="journal-notes">Catatan & Refleksi:</label>
+                    <textarea id="journal-notes" rows="3" placeholder="Catatan/refleksi tambahan..."></textarea>
+                    
+                    <label>Mood Hari Ini:</label>
+                    <div id="mood-selector" class="mood-selector-grid">
+                        </div>
+                    <input type="hidden" id="selected-mood" required>
+
+                    <button type="submit" class="btn primary-btn">Simpan Jurnal</button>
+                    <button type="button" id="cancel-edit-btn" class="btn secondary-btn" style="display: none;">Batal Edit</button>
+                </form>
+                
+                <div id="motivation-area" class="card motivation-card" style="display: none;">
+                    <h3>🎉 Jurnal Tersimpan!</h3>
+                    <p id="motivation-text"></p>
+                </div>
+            </section>
+
+            <section id="journal-data-view" class="content-view">
+                <h2>📝 Data Jurnal Saya</h2>
+                
+                <div class="filter-controls">
+                    <input type="text" id="journal-search" placeholder="Cari Catatan/Kegiatan...">
+                    <select id="mood-filter-select">
+                        <option value="">Filter Mood (Semua)</option>
+                    </select>
+                </div>
+
+                <div id="journal-list" class="journal-card-list">
+                    </div>
+
+                <p id="no-journal-message" style="text-align: center; margin-top: 20px;">Belum ada jurnal yang tersimpan.</p>
+            </section>
+
+            <section id="guru-dashboard-view" class="content-view">
+                <h2>🔒 Dashboard Khusus Guru (Simulasi)</h2>
+                <div id="guru-login-area">
+                    <p>Masukkan sandi untuk mengakses ringkasan (Simulasi):</p>
+                    <input type="password" id="guru-password" placeholder="Sandi">
+                    <button id="guru-login-btn" class="btn primary-btn">Masuk</button>
+                    <p id="guru-login-error" style="color: var(--danger-color); margin-top: 10px;"></p>
+                </div>
+
+                <div id="guru-content" style="display: none;">
+                    <div class="dashboard-stats">
+                        <div class="stat-card highlight-card"><i class="fas fa-frown"></i> Mood Teratas (Minggu Ini): <span id="top-mood-highlight"></span></div>
+                        <div class="stat-card"><i class="fas fa-book-reader"></i> Total Jurnal Siswa Ini: <span id="guru-total-journals"></span></div>
+                        <div class="stat-card"><i class="fas fa-calendar-check"></i> Rata-rata Mood: <span id="guru-avg-mood"></span></div>
+                    </div>
+                    
+                    <div class="card graph-card">
+                        <h3>📊 Distribusi Mood Siswa</h3>
+                        <canvas id="guruMoodChart"></canvas>
+                    </div>
+                    <button id="guru-logout-btn" class="btn secondary-btn" style="margin-top: 20px;">Keluar Mode Guru</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
